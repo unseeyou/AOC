@@ -9,7 +9,7 @@ def find_next(curr, goal):
 
 def calc_distance(instructions=None):
     if not instructions:
-        with open("roygbv.txt") as file:
+        with open("inputs/roygbv.txt") as file:
             instructions = file.read().strip()
 
     # instructions = "roygbv"
@@ -29,7 +29,7 @@ def calc_distance(instructions=None):
 
 def max_distance(instructions=None):
     if not instructions:
-        with open("roygbv.txt") as file:
+        with open("inputs/roygbv.txt") as file:
             instructions = file.read().strip()
 
     sortedlist = list(instructions)

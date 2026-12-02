@@ -1,5 +1,5 @@
 # Day 1: Dusty Shed
-with open("input.txt") as file:
+with open("inputs/input.txt") as file:
     numbers = list(map(int, file.readlines()))
 
 collection = dict()
