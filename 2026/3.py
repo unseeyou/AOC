@@ -1,5 +1,3 @@
-# i low key suck at these 2d array type things
-
 def get_points(rows: list[str]):
     points = set()
     for y, row in enumerate(rows):
@@ -45,16 +43,6 @@ def detect_squares_vectors(points: set[tuple[int, int]]) -> None:
 
     print(count // 4)
 
-
-
-# text = """#.#.#
-# .....
-# #.#.#
-# .....
-# #.#.#""".split("\n")
-#
-# e = get_points(text)
-# detect_squares(e, text)
 
 def part1():
     with open("inputs/squares.txt") as f:
