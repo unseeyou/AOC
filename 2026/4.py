@@ -65,4 +65,13 @@ def part1():
     print(result)
 
 
+def part2():
+    with open("inputs/barcodes.txt") as f:
+        instructions = f.readlines()
+
+    barcode = "".join([i.strip() for i in instructions])
+    print(find_min_instructions_better(barcode))
+
+
 part1()
+part2()
