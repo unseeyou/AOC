@@ -24,6 +24,7 @@ def read_buttons(path="inputs/microwave.txt"):
 
 
 def apply_button(current_num: str, button: tuple) -> str:
+    old = current_num
     value = int(current_num)
     match button[0]:
         case "*":
@@ -43,6 +44,9 @@ def apply_button(current_num: str, button: tuple) -> str:
                 current_num = button[0]
             else:
                 current_num += button[0]
+
+    if len(current_num) > 4 or int(current_num) > 9999:
+        return old
     return current_num
 
 
@@ -75,9 +79,30 @@ def part1(buttonlist):
     for i in range(1000):
         steps = find_Steps(str(i), buttonlist)
         if steps and steps[0] != "NOT FOUND":  # this skips 0 but it has no impact on the sum
-            print(f"{i}: {steps=}")
+            # print(f"{i}: {steps=}")
             valid.append(i)
     print(sum(valid))
 
 
+def find_all_nums(buttonlist):
+    queue = deque(["0"])
+    visited = {"0"}
+
+    while queue:
+        current = queue.popleft()
+        for button in buttonlist:
+            next_value = apply_button(current, button)
+            if next_value not in visited:
+                visited.add(next_value)
+                queue.append(next_value)
+
+    return {int(val) for val in visited}
+
+
+def part2(buttonlist):
+    nums = find_all_nums(buttonlist)
+    print(sum(nums))
+
+
 part1(read_buttons("inputs/microwave.txt"))
+part2(read_buttons("inputs/microwave.txt"))
