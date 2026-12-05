@@ -37,7 +37,7 @@ def apply_button(current_num: str, button: tuple) -> str:
         case "oct":
             current_num = oct(value)[2:]
         case "->":
-            current_num.replace(str(button[1]), str(button[2]))
+            current_num = current_num.replace(str(button[1]), str(button[2]))
         case _:
             if current_num == "0":
                 current_num = button[0]
