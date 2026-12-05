@@ -72,7 +72,7 @@ def find_Steps(target: str, buttons, max_presses=3):
 
 def part1(buttonlist):
     valid = [0]
-    for i in range(10000):
+    for i in range(1000):
         steps = find_Steps(str(i), buttonlist)
         if steps and steps[0] != "NOT FOUND":  # this skips 0 but it has no impact on the sum
             print(f"{i}: {steps=}")
