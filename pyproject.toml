@@ -5,6 +5,5 @@ description = "collection of AOC solutions"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "matplotlib>=3.11.2",
     "z3-solver>=5.5.0.0",
 ]
