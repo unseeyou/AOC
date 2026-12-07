@@ -55,9 +55,6 @@ def calc_coords(instructions):
                 # Dependency not resolved yet; try again on a later pass
                 continue
 
-        if "SHOVEL" in coords and "QDFJQ" in coords.keys():
-            break
-
     return coords
 
 
