@@ -104,6 +104,6 @@ def solve_x(instructions, coords):
 s = read_instructions()
 print(s)
 e = calc_coords(s)
-x = solve_x(s, e)
+coords = solve_x(s, e)
 for key in ("SHOVEL", "BH", "QDFJQ", "CFBNGG", "X"):
-    print(f"{key}: {x.get(key)}")
+    print(f"{key}: {coords.get(key)}")
