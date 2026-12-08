@@ -1,3 +1,6 @@
+import math
+
+
 def read_file():
     with open("inputs/password.txt") as f:
         lines = [i.strip().split(": ")[1] for i in f.readlines()]
@@ -31,19 +34,21 @@ def generate_password(seed, start, length):
     return output
 
 
-def generate_pw_chunks(seed, start, length):
-    n = 1
-    pwlength = len(seed)
-
-
 def part1():
     seed, start, length = read_file()
     print(generate_password(seed, int(start), int(length)))
 
 
+def find_char_at(seed, index):
+    seed_len = len(seed)
+    while index >= seed_len:
+        distance = index - seed_len
+
+
+
 def part2():
     seed, start, length = read_file()
-    print(generate_password(seed, int(start) + 100000000000000, int(length)))
+
 
 
 part1()
