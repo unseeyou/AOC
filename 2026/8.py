@@ -39,16 +39,36 @@ def part1():
     print(generate_password(seed, int(start), int(length)))
 
 
-def find_char_at(seed, index):
+def char_at(index, seed):
     seed_len = len(seed)
+
     while index >= seed_len:
         distance = index - seed_len
 
+        # find the iteration where the char at index can be found
+        n = int((1 + math.isqrt(1 + 8 * distance)) // 2)
+        while seed_len + n * (n + 1) // 2 <= index:
+            n += 1
+        while seed_len + n * (n - 1) // 2 > index:
+            n -= 1
+
+        block_start = seed_len + n * (n - 1) // 2
+        local_offset = index - block_start
+        index = (2 * n - 2) - local_offset
+
+    return seed[index]
+
+
+def generate_password_fast(seed: str, start: int, length: int) -> str:
+    return "".join(
+        char_at(i, seed) for i in range(start - 1, start - 1 + length)
+    )
 
 
 def part2():
     seed, start, length = read_file()
-
+    pw = generate_password_fast(seed, int(start) + 100000000000000, int(length))
+    print(pw)
 
 
 part1()
